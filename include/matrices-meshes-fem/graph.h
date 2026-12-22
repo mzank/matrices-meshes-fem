@@ -29,7 +29,7 @@ public:
      *        and the corresponding set contains indices of its neighboring nodes.
      *        Each neighbor represents a directed edge from the current node to that neighbor.
      */
-    Graph(std::vector<std::set<std::size_t>> const& node_to_neighbors);
+    explicit Graph(std::vector<std::set<std::size_t>> const& node_to_neighbors);
 
     /**
      * @brief Destroys the graph.
@@ -37,6 +37,38 @@ public:
      * Virtual because Graph is intended as a polymorphic base class.
      */
     virtual ~Graph() = default;
+
+    /**
+     * @brief Copies another graph.
+     *
+     * Defaulted; copies the adjacency list.
+     */
+    Graph(Graph const&) = default;
+
+    /**
+     * @brief Copy-assigns another graph to this graph.
+     *
+     * Defaulted; copies the adjacency list.
+     *
+     * @return A reference to this graph.
+     */
+    Graph& operator=(Graph const&) = default;
+
+    /**
+     * @brief Moves another graph into this graph.
+     *
+     * Defaulted; moves the adjacency list.
+     */
+    Graph(Graph&&) = default;
+
+    /**
+     * @brief Move-assigns another graph to this graph.
+     *
+     * Defaulted; moves the adjacency list.
+     *
+     * @return A reference to this graph.
+     */
+    Graph& operator=(Graph&&) = default;
 
     /**
      * @brief Returns the adjacency list of the graph.
