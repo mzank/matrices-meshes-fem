@@ -84,7 +84,7 @@ public:
      * @note Diagonal weights are always included, even for nodes without a self-edge.
      * The columns within each row are sorted.
      */
-    SparseMatrixCRS(WeightedGraph const& graph);
+    explicit SparseMatrixCRS(WeightedGraph const& graph);
 
     /**
      * @brief Prints the matrix.
