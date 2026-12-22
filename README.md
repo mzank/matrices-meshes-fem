@@ -1,9 +1,16 @@
 # Matrices Meshes FEM
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Documentation](https://img.shields.io/badge/docs-GitHub%20Pages-green.svg)](https://mzank.github.io/matrices-meshes-fem/)
+[![C++20](https://img.shields.io/badge/C%2B%2B-20-blue.svg)](https://en.cppreference.com/w/cpp/20)
+[![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](https://opensource.org/licenses/Apache-2.0)
+[![Catch2](https://img.shields.io/badge/Catch2-v3.16.1-blue.svg)](https://github.com/catchorg/Catch2)
+[![Documentation](https://img.shields.io/badge/docs-GitHub%20Pages-blue.svg)](https://mzank.github.io/matrices-meshes-fem/)
+
+---
+
+A C++20 library for 2D triangular mesh topology, distance-weighted graphs, and CRS sparse matrices with matrix-vector multiplication and file I/O.
 
  **Documentation:** https://mzank.github.io/matrices-meshes-fem/
+
 ---
 
 A small C++20 library for working with 2D triangular meshes and graph-based sparse matrices. It reads mesh nodes and elements from files, derives node-to-element, node-neighbor, edge-to-element and element-neighbor mappings, builds directed and distance-weighted graphs, and assembles a sparse matrix in Compressed Row Storage (CRS) format with matrix-vector multiplication and ASCII/binary file I/O.
