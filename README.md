@@ -11,7 +11,7 @@ Binary matrix files store raw `std::size_t` and `double` representations and are
 - The project is developed and tested for Linux
 - CMake 3.28 or newer
 - A C++20 compiler
-- Optional: `clang-tidy` (any version) and `clang-format` 18 or newer for the developer tooling targets; CMake enforces only the clang-format version
+- Optional: `clang-tidy` (any version), `clang-format` 18 or newer for the developer tooling targets (CMake enforces only the clang-format version), and Doxygen for the `docs` target
 
 ## Project structure
 
@@ -19,6 +19,7 @@ Binary matrix files store raw `std::size_t` and `double` representations and are
 .
 ├── .clang-format
 ├── .clang-tidy
+├── .github/workflows/docs.yml
 ├── .github/workflows/tests.yml
 ├── CMakeLists.txt
 ├── LICENSE
@@ -101,7 +102,22 @@ cmake --build build --target mmf-format
 - `ENABLE_CLANG_TIDY=ON` requires `clang-tidy` on `PATH` and the `.clang-tidy` configuration file. It is applied per project target, so fetched Catch2 sources are not analyzed.
 - `ENABLE_FORMAT_TARGETS=ON` requires `clang-format` 18 or newer and the `.clang-format` configuration file.
 - `ENABLE_CLANG_EVERYTHING=ON` is a Clang-only preset. It is ignored by GNU and MSVC.
-- The GitHub Actions workflow currently only configures, builds, and runs the tests; the formatting and static-analysis targets are local developer tools.
+- The GitHub Actions workflows configure, build, and run the tests and publish the documentation to GitHub Pages; the formatting and static-analysis targets are local developer tools.
+
+## Documentation
+
+If Doxygen is installed, HTML documentation can be generated with:
+
+```bash
+cmake -S . -B build
+cmake --build build --target docs
+```
+
+The generated documentation is located at:
+
+`build/docs/html/index.html`
+
+Graphviz (`dot`) is used for diagrams when available. The GitHub Actions workflow (`.github/workflows/docs.yml`) builds and verifies the documentation on pull requests and publishes it to GitHub Pages on pushes to `main` and manual runs.
 
 ## Tests
 

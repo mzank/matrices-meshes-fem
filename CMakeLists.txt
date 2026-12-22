@@ -169,6 +169,24 @@ endif()
 
 
 # -----------------------------------------------------------------------------
+# Doxygen documentation
+# -----------------------------------------------------------------------------
+find_package(Doxygen QUIET)
+if(Doxygen_FOUND)
+    set(DOXYGEN_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/docs")
+    set(DOXYGEN_GENERATE_HTML YES)
+    set(DOXYGEN_HTML_OUTPUT html)
+    set(DOXYGEN_USE_MATHJAX YES)
+    set(DOXYGEN_MATHJAX_RELPATH "https://cdn.jsdelivr.net/npm/mathjax@3/es5/")
+    set(DOXYGEN_USE_MDFILE_AS_MAINPAGE "${CMAKE_CURRENT_SOURCE_DIR}/README.md")
+    doxygen_add_docs(docs
+        "${CMAKE_CURRENT_SOURCE_DIR}/include"
+        "${CMAKE_CURRENT_SOURCE_DIR}/README.md"
+        COMMENT "Generating HTML API documentation"
+    )
+endif()
+
+# -----------------------------------------------------------------------------
 # matrices_meshes_fem
 # -----------------------------------------------------------------------------
 add_library(matrices_meshes_fem
